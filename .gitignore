@@ -1,9 +1,12 @@
 # Python / Django
 venv/
+.venv/
 __pycache__/
 *.pyc
 db.sqlite3
 .env
+backend/logs/
+*.jsonl
 
 # React / Node
 frontend/node_modules/

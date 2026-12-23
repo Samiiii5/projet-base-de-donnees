@@ -1,1 +1,198 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-pine-950: #072A26;
+  --color-pine-900: #0B3D37;
+  --color-pine-800: #0D5C54;
+  --color-pine-700: #127468;
+  --color-pine-600: #168C7D;
+  --color-pine-100: #DCF0EC;
+  --color-pine-50: #EEF7F5;
+
+  --color-gold-600: #A36F1E;
+  --color-gold-500: #C48A2C;
+  --color-gold-100: #FBF1DF;
+
+  --color-ivory-50: #FAFBFB;
+  --color-ivory-100: #F6F8F7;
+  --color-ivory-200: #E2E8E5;
+  --color-ivory-300: #CCD5D1;
+
+  --color-ink-900: #122624;
+  --color-ink-700: #2C4340;
+  --color-ink-500: #556C69;
+  --color-ink-400: #7B8F8C;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-100);
+    color: var(--color-ink-900);
+    margin: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Surfaces & elevated medical cards */
+  .medical-card {
+    background: #ffffff;
+    border: 1px solid var(--color-ivory-200);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(11, 61, 55, 0.04), 0 8px 24px -16px rgba(11, 61, 55, 0.12);
+  }
+
+  .medical-input {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--color-ivory-300);
+    border-radius: 0.65rem;
+    padding: 0.575rem 0.85rem;
+    font-size: 0.9rem;
+    color: var(--color-ink-900);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .medical-input:focus {
+    outline: none;
+    border-color: var(--color-pine-700);
+    box-shadow: 0 0 0 3px rgba(13, 92, 84, 0.12);
+  }
+
+  .medical-input::placeholder {
+    color: var(--color-ink-400);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: var(--color-pine-800);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.6rem 1.05rem;
+    border-radius: 0.65rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+    box-shadow: 0 2px 6px rgba(13, 92, 84, 0.22);
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-pine-700);
+    box-shadow: 0 4px 12px rgba(13, 92, 84, 0.28);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: #ffffff;
+    color: var(--color-ink-700);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.6rem 1rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-ivory-300);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--color-pine-50);
+    border-color: var(--color-pine-700);
+    color: var(--color-pine-900);
+  }
+}
+
+/* Smooth entrance animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5d1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9eb0aa;
+}
+
+/* Dedicated A4 Print Mode — selective printing of medical sheets & absence slips */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+}
